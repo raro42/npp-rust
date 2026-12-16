@@ -164,8 +164,8 @@ run_cursor() {
   if ! acquire_agent_lock; then
     return 0
   fi
-  echo "----- ${role}: starting cursor-agent"
-  cursor-agent -p --force --trust --workspace "$REPO_ROOT" "$prompt" || {
+  echo "----- ${role}: starting cursor-agent (model=${AGENT_CURSOR_MODEL:-auto})"
+  cursor-agent --model "${AGENT_CURSOR_MODEL:-auto}" -p --force --trust --workspace "$REPO_ROOT" "$prompt" || {
     echo "----- ${role}: cursor-agent exited $?" >&2
   }
   release_agent_lock
